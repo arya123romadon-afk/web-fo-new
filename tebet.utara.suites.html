@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tebet Utara Suites | Buku Tamu</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#101729;
+  color:#f1f5f9;
+}
+.container{max-width:1250px;margin:auto;padding:20px}
+header{
+  background:linear-gradient(120deg,#172e50,#49336b,#75543d);
+  border:1px solid #c7a35c;
+  border-radius:18px;
+  padding:25px;
+}
+h1{color:#f5d58a;margin:8px 0;font-size:30px}
+h2{font-size:21px;color:#f5d58a}
+.subtitle{color:#cbd5e1}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:18px 0;
+}
+.stat,.panel{
+  background:#1c2840;
+  border:1px solid #35445e;
+  border-radius:14px;
+  padding:18px;
+}
+.stat strong{
+  display:block;
+  font-size:30px;
+  color:#f5d58a;
+  margin-top:8px;
+}
+nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:18px 0;
+}
+button{
+  border:0;
+  border-radius:9px;
+  padding:12px 18px;
+  cursor:pointer;
+  font-weight:bold;
+  background:#35435e;
+  color:white;
+}
+button.active,.gold{
+  background:linear-gradient(110deg,#f5d58a,#c69a4d);
+  color:#251b0b;
+}
+.fields{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+label{display:block;color:#d5deeb;font-size:14px}
+input,select{
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  background:#111b30;
+  border:1px solid #465675;
+  border-radius:8px;
+  color:white;
+  font-size:15px;
+  color-scheme:dark;
+}
+.wide{grid-column:1/-1}
+.toolbar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:15px 0;
+}
+.table-wrap{overflow:auto;margin-top:15px}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+}
+th,td{
+  padding:12px;
+  border:1px solid #465675;
+  text-align:left;
+  white-space:nowrap;
+}
+th{background:#34415b;color:#f5d58a}
+tr:nth-child(even){background:#24324b}
+.note{color:#b6c4d9;font-size:13px}
+#message{color:#86efac;margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:600px){
+  .container{padding:10px}
+  .fields{grid-template-columns:1fr}
+  .stats{gap:6px}
+  .stat{padding:10px;font-size:12px}
+  h1{font-size:24px}
+}
+@media print{
+  body{background:white;color:black}
+  .container{padding:0;max-width:none}
+  header{
+    background:white;
+    color:black;
+    border:0;
+    padding:0;
+  }
+  h1,h2{color:black}
+  nav,.stats,.toolbar,input,
+  button,.note,#entry,#message{
+    display:none!important;
+  }
+  .panel{background:white;border:0;padding:0}
+  .table-wrap{overflow:visible}
+  table{font-size:9px}
+  th,td{
+    border:1px solid #333;
+    color:black;
+    padding:5px;
+    white-space:normal;
+  }
+  th{background:#eee}
+  tr{break-inside:avoid}
+  thead{display:table-header-group}
+  @page{size:A4 landscape;margin:10mm}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div>✦ FRONT OFFICE SYSTEM</div>
+  <h1>Tebet Utara Suites</h1>
+  <div class="subtitle">Buku Tamu & Laporan Kunjungan</div>
+</header>
+
+<div class="stats">
+  <div class="stat">Hari ini<strong id="todayCount">0</strong></div>
+  <div class="stat">30 hari<strong id="monthCount">0</strong></div>
+  <div class="stat">Total tamu masuk<strong id="totalCount">0</strong></div>
+</div>
+
+<nav>
+  <button class="active" data-tab="entry">＋ Tamu Masuk</button>
+  <button data-tab="history">Riwayat Tamu</button>
+  <button data-tab="weekly">Rekap Mingguan</button>
+</nav>
+
+<section class="panel" id="entry">
+<h2>Input Data Tamu</h2>
+
+<form id="guestForm">
+<div class="fields">
+
+<label class="wide">Nama Tamu
+<input id="name" required placeholder="Nama lengkap">
+</label>
+
+<label class="wide">Nomor HP / WhatsApp
+<input id="phone" type="tel" required placeholder="08xxxxxxxxxx">
+</label>
+
+<div class="wide note" id="visitInfo">
+Kunjungan: 0
+</div>
+
+<label>Nomor Kamar
+<input id="room" required placeholder="Contoh: 201">
+</label>
+
+<label>Tipe Kamar
+<input id="type" required placeholder="Contoh: Deluxe">
+</label>
+
+<label>Tanggal Check-in
+<input id="date" type="date" required>
+</label>
+
+<label>Jam Check-in
+<input id="time" type="time" required>
+</label>
+
+<label>Metode Pembayaran
+<select id="payment">
+<option>Cash</option>
+<option>QRIS</option>
+</select>
+</label>
+
+<label>Nama Resepsionis
+<input id="staff" required placeholder="Nama petugas">
+</label>
+
+<button type="submit" class="gold wide">
+Simpan Data Tamu
+</button>
+
+</div>
+<div id="message"></div>
+</form>
+</section>
+
+<section class="panel" id="history" hidden>
+<h2>Riwayat Buku Tamu</h2>
+
+<div class="toolbar">
+<input id="search" placeholder="Cari nama, HP, atau kamar">
+<button class="gold" onclick="printReport('history')">
+Unduh PDF Riwayat
+</button>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Nama Tamu</th>
+<th>Nomor HP</th>
+<th>Kamar</th>
+<th>Tipe</th>
+<th>Hari</th>
+<th>Tanggal</th>
+<th>Jam Check-in</th>
+<th>Kunjungan Ke</th>
+<th>Pembayaran</th>
+<th>Resepsionis</th>
+</tr>
+</thead>
+<tbody id="historyRows"></tbody>
+</table>
+</div>
+</section>
+
+<section class="panel" id="weekly" hidden>
+<h2>Rekap Kunjungan Mingguan</h2>
+<p class="note" id="period"></p>
+
+<div class="toolbar">
+<input id="weeklySearch" placeholder="Cari nama atau nomor HP">
+<button class="gold" onclick="printReport('weekly')">
+Unduh PDF Rekap
+</button>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Nama</th>
+<th>Nomor HP</th>
+<th>M1</th>
+<th>M2</th>
+<th>M3</th>
+<th>M4</th>
+<th>30 Hari</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody id="weeklyRows"></tbody>
+</table>
+</div>
+
+<p class="note">
+M1: 1–7 hari terakhir<br>
+M2: 8–14 hari terakhir<br>
+M3: 15–21 hari terakhir<br>
+M4: 22–30 hari terakhir
+</p>
+
+<h2>Detail Kedatangan Tamu</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Nama</th>
+<th>HP</th>
+<th>Minggu</th>
+<th>Hari</th>
+<th>Tanggal</th>
+<th>Jam Check-in</th>
+<th>Kamar</th>
+</tr>
+</thead>
+<tbody id="detailRows"></tbody>
+</table>
+</div>
+</section>
+
+<p class="note">
+Data tersimpan di browser perangkat ini.
+Simpan laporan PDF secara berkala sebagai arsip.
+</p>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = "tebet_utara_suites_v1";
+
+let data = [];
+try {
+  data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+} catch(e) {
+  data = [];
+}
+
+function save(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function localDate(){
+  const d = new Date();
+  return [
+    d.getFullYear(),
+    String(d.getMonth()+1).padStart(2,"0"),
+    String(d.getDate()).padStart(2,"0")
+  ].join("-");
+}
+
+function localTime(){
+  const d = new Date();
+  return String(d.getHours()).padStart(2,"0") + ":" +
+         String(d.getMinutes()).padStart(2,"0");
+}
+
+function normalizePhone(s){
+  return s.replace(/\D/g,"").replace(/^62/,"0");
+}
+
+function formatDate(s){
+  return s.split("-").reverse().join("/");
+}
+
+function dayName(s){
+  return new Date(s+"T12:00:00").toLocaleDateString(
+    "id-ID",{weekday:"long"}
+  );
+}
+
+function age(s){
+  return Math.round(
+    (Date.parse(localDate()+"T00:00:00Z") -
+     Date.parse(s+"T00:00:00Z"))/86400000
+  );
+}
+
+function weekIndex(s){
+  const n = age(s);
+  if(n<0 || n>=30) return -1;
+  return Math.min(3,Math.floor(n/7));
+}
+
+function chronological(a){
+  return a.slice().sort((x,y)=>
+    (x.date+"T"+x.time).localeCompare(y.date+"T"+y.time)
+  );
+}
+
+function visitNumberMap(){
+  const counts = new Map();
+  const result = new Map();
+  chronological(data).forEach(x=>{
+    const p = normalizePhone(x.phone);
+    const n = (counts.get(p)||0)+1;
+    counts.set(p,n);
+    result.set(x.id,n);
+  });
+  return result;
+}
+
+function groups(){
+  const map = new Map();
+
+  chronological(data).forEach(x=>{
+    const p = normalizePhone(x.phone);
+    if(!map.has(p)){
+      map.set(p,{
+        name:x.name,
+        phone:x.phone,
+        weeks:[0,0,0,0],
+        total:0
+      });
+    }
+
+    const g = map.get(p);
+    g.name=x.name;
+    g.phone=x.phone;
+    g.total++;
+
+    const w=weekIndex(x.date);
+    if(w>=0) g.weeks[w]++;
+  });
+
+  return [...map.values()].map(g=>({
+    ...g,
+    month:g.weeks.reduce((a,b)=>a+b,0)
+  })).sort((a,b)=>b.month-a.month || b.total-a.total);
+}
+
+function setRows(id,rows){
+  const body=$(id);
+  body.replaceChildren();
+
+  if(!rows.length){
+    const tr=document.createElement("tr");
+    const td=document.createElement("td");
+    td.colSpan=12;
+    td.textContent="Belum ada data.";
+    tr.appendChild(td);
+    body.appendChild(tr);
+    return;
+  }
+
+  rows.forEach(row=>{
+    const tr=document.createElement("tr");
+    row.forEach(value=>{
+      const td=document.createElement("td");
+      td.textContent=value;
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+}
+
+function visitInfo(){
+  const p=normalizePhone($("phone").value);
+  const a=p?data.filter(x=>normalizePhone(x.phone)===p):[];
+  const week=a.filter(x=>weekIndex(x.date)===0).length;
+  const month=a.filter(x=>weekIndex(x.date)>=0).length;
+
+  $("visitInfo").textContent=
+    "7 hari: "+week+" | 30 hari: "+month+
+    " | Total kunjungan: "+a.length;
+}
+
+function render(){
+  $("todayCount").textContent=
+    data.filter(x=>x.date===localDate()).length;
+
+  $("monthCount").textContent=
+    data.filter(x=>weekIndex(x.date)>=0).length;
+
+  $("totalCount").textContent=data.length;
+
+  const visits=visitNumberMap();
+  const q=$("search").value.toLowerCase();
+
+  const history=chronological(data).reverse().filter(x=>
+    [x.name,x.phone,x.room].some(v=>
+      v.toLowerCase().includes(q)
+    )
+  );
+
+  setRows("historyRows",history.map((x,i)=>[
+    i+1,x.name,x.phone,x.room,x.type,
+    dayName(x.date),formatDate(x.date),x.time,
+    visits.get(x.id),x.payment,x.staff
+  ]));
+
+  const wq=$("weeklySearch").value.toLowerCase();
+  const weekly=groups().filter(x=>
+    (x.name+" "+x.phone).toLowerCase().includes(wq)
+  );
+
+  setRows("weeklyRows",weekly.map((x,i)=>[
+    i+1,x.name,x.phone,...x.weeks,x.month,x.total
+  ]));
+
+  const detail=chronological(data).reverse().filter(x=>
+    weekIndex(x.date)>=0 &&
+    (x.name+" "+x.phone).toLowerCase().includes(wq)
+  );
+
+  setRows("detailRows",detail.map((x,i)=>[
+    i+1,x.name,x.phone,"M"+(weekIndex(x.date)+1),
+    dayName(x.date),formatDate(x.date),x.time,x.room
+  ]));
+
+  const start=new Date(localDate()+"T12:00:00");
+  start.setDate(start.getDate()-29);
+
+  $("period").textContent=
+    "Periode: "+start.toLocaleDateString("id-ID")+
+    " sampai "+formatDate(localDate());
+
+  visitInfo();
+}
+
+function setClock(){
+  $("date").value=localDate();
+  $("time").value=localTime();
+  $("date").max=localDate();
+}
+
+$("guestForm").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  const x={
+    id:Date.now()+"-"+Math.random().toString(36).slice(2),
+    name:$("name").value.trim(),
+    phone:$("phone").value.trim(),
+    room:$("room").value.trim(),
+    type:$("type").value.trim(),
+    date:$("date").value,
+    time:$("time").value,
+    payment:$("payment").value,
+    staff:$("staff").value.trim()
+  };
+
+  if(!x.name || !normalizePhone(x.phone) ||
+     !x.room || !x.type || !x.staff){
+    $("message").textContent="Lengkapi seluruh data.";
+    return;
+  }
+
+  if(x.date>localDate()){
+    $("message").textContent="Tanggal check-in tidak valid.";
+    return;
+  }
+
+  data.push(x);
+
+  try{
+    save();
+  }catch(err){
+    data.pop();
+    $("message").textContent="Gagal menyimpan data browser.";
+    return;
+  }
+
+  $("name").value="";
+  $("phone").value="";
+  $("room").value="";
+  $("type").value="";
+  setClock();
+  render();
+
+  $("message").textContent="✓ Data tamu berhasil disimpan.";
+});
+
+document.querySelectorAll("[data-tab]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    ["entry","history","weekly"].forEach(id=>{
+      $(id).hidden=id!==btn.dataset.tab;
+    });
+
+    document.querySelectorAll("[data-tab]").forEach(b=>{
+      b.classList.toggle("active",b===btn);
+    });
+
+    render();
+  });
+});
+
+$("phone").addEventListener("input",visitInfo);
+$("search").addEventListener("input",render);
+$("weeklySearch").addEventListener("input",render);
+
+function printReport(section){
+  const rows=section==="history"
+    ? $("historyRows")
+    : $("weeklyRows");
+
+  if(!data.length || rows.textContent.includes("Belum ada data.")){
+    alert("Belum ada data untuk dicetak.");
+    return;
+  }
+
+  const oldTitle=document.title;
+  document.title=section==="history"
+    ? "Buku_Tamu_Tebet_Utara_Suites"
+    : "Rekap_Mingguan_Tebet_Utara_Suites";
+
+  window.print();
+
+  document.title=oldTitle;
+}
+
+setClock();
+render();
+</script>
+
+</body>
+</html>
