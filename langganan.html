@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buku Tamu Langganan - Hotel Tebet Utara Suites</title><style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#eef2f7}.header{background:#0f2a4d;color:#fff;padding:20px 14px;text-align:center}.header h1{margin:0;font-size:23px}.header p{margin:5px 0 0;opacity:.85;font-size:13px}.wrap{padding:14px}.card{background:#fff;padding:14px;border-radius:14px;box-shadow:0 2px 8px #0001;margin-bottom:14px}input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}label{font-size:12px;font-weight:800;color:#555}button{padding:12px 14px;border:0;border-radius:10px;font-weight:800;cursor:pointer}.btn-tambah{width:100%;background:#0f2a4d;color:#fff;font-size:16px}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}.btn-print{background:#16a34a;color:#fff}.btn-csv{background:#f59e0b;color:#fff}.btn-del-all{background:#dc2626;color:#fff}.stats{display:flex;gap:8px}.stat{flex:1;background:#0f2a4d;color:#fff;padding:12px;border-radius:12px;text-align:center}.stat b{font-size:22px;display:block}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #eee;padding:8px;text-align:left}th{background:#f8fafc}.badge{padding:4px 8px;border-radius:20px;font-size:11px;font-weight:800}.aktif{background:#dcfce7;color:#166534}.habis{background:#fee2e2;color:#991b1b}.btn-in{background:#16a34a;color:#fff;padding:6px 10px;font-size:12px}.btn-del{background:#fee2e2;color:#991b1b;padding:6px 10px;font-size:12px}.footer{text-align:center;font-size:12px;color:#777;padding:10px}@media print{.no-print{display:none}}</style></head><body>
+<div class="header"><div style="font-size:32px">🏨⭐</div><h1>HOTEL TEBET UTARA SUITES</h1><p>BUKU TAMU LANGGANAN • KHUSUS MEMBER / TAMU TETAP</p><p style="font-size:12px">Jl. Tebet Utara, Tebet - Jakarta Selatan • Front Office</p></div>
+<div class="wrap">
+<div class="stats no-print"><div class="stat"><b id="total">0</b>Total Langganan</div><div class="stat" style="background:#16a34a"><b id="aktif">0</b>Aktif</div><div class="stat" style="background:#f59e0b"><b id="kunjungan">0</b>Total Kunjungan</div></div>
+
+<div class="card no-print"><h3 style="margin:0 0 8px">➕ Tambah Tamu Langganan Baru</h3>
+<label>Nama Lengkap *</label><input id="nama" placeholder="Contoh: Andi Pratama">
+<div style="display:flex;gap:8px"><div style="flex:1"><label>No HP / WA *</label><input id="hp" placeholder="0812xxxx"></div><div style="flex:1"><label>No Kamar Favorit</label><input id="kamar" placeholder="101"></div></div>
+<label>Paket Langganan</label><select id="paket"><option>Harian</option><option>Mingguan</option><option>Bulanan</option><option>3 Bulan</option><option>Tahunan</option></select>
+<div style="display:flex;gap:8px"><div style="flex:1"><label>Tanggal Mulai</label><input id="mulai" type="date"></div><div style="flex:1"><label>Tanggal Habis</label><input id="habis" type="date"></div></div>
+<label>Metode Bayar</label><select id="bayar"><option>Cash</option><option>Transfer</option><option>QRIS</option><option>Debit</option><option>Traveloka</option><option>Agoda</option></select>
+<label>Keterangan</label><input id="ket" placeholder="Contoh: Karyawan, tiap Senin-Kamis nginep">
+<button class="btn-tambah" onclick="tambah()">✅ SIMPAN LANGGANAN</button></div>
+
+<div class="card">
+<div class="row no-print"><input id="cari" oninput="tampil()" placeholder="🔍 Cari nama / kamar / HP..." style="flex:2"><button onclick="exportCSV()" class="btn-csv">⬇ Excel</button><button onclick="window.print()" class="btn-print">🖨 Print / PDF</button><button onclick="hapusSemua()" class="btn-del-all">🗑 Hapus Semua</button></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Nama / HP</th><th>Kamar Fav</th><th>Paket</th><th>Mulai - Habis</th><th>Bayar</th><th>Kunjungan</th><th>Terakhir Check-In</th><th>Status</th><th class="no-print">Aksi</th></tr></thead><tbody id="list"></tbody></table></div>
+<p id="kosong" style="text-align:center;padding:12px">Belum ada tamu langganan.</p>
+</div>
+<div class="footer">© Hotel Tebet Utara Suites • Buku Tamu Langganan • Data tersimpan otomatis di perangkat ini</div>
+</div>
+<script>
+let data=JSON.parse(localStorage.getItem('langganan_tebet')||'[]');
+function save(){localStorage.setItem('langganan_tebet',JSON.stringify(data));tampil();}
+function tambah(){
+let nama=document.getElementById('nama').value.trim();let hp=document.getElementById('hp').value.trim();
+if(!nama||!hp){alert('Isi Nama & HP dulu lik!');return;}
+data.unshift({nama,hp,kamar:document.getElementById('kamar').value,paket:document.getElementById('paket').value,mulai:document.getElementById('mulai').value,habis:document.getElementById('habis').value,bayar:document.getElementById('bayar').value,ket:document.getElementById('ket').value,kunjungan:0,terakhir:'-',status:'AKTIF'});
+['nama','hp','kamar','mulai','habis','ket'].forEach(id=>document.getElementById(id).value='');save();alert('Langganan '+nama+' berhasil disimpan!');
+}
+function checkin(i){data[i].kunjungan++;data[i].terakhir=new Date().toLocaleDateString('id-ID')+' '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});save();}
+function toggle(i){data[i].status=data[i].status=='AKTIF'?'HABIS':'AKTIF';save();}
+function hapus(i){if(confirm('Hapus langganan ini?')){data.splice(i,1);save();}}
+function hapusSemua(){if(confirm('Hapus SEMUA langganan?')){data=[];save();}}
+function tampil(){
+let q=(document.getElementById('cari').value||'').toLowerCase();let list=document.getElementById('list');list.innerHTML='';
+let f=data.map((d,i)=>({...d,idx:i})).filter(d=>d.nama.toLowerCase().includes(q)||d.kamar.toLowerCase().includes(q)||d.hp.toLowerCase().includes(q));
+document.getElementById('total').innerText=data.length;
+document.getElementById('aktif').innerText=data.filter(d=>d.status=='AKTIF').length;
+document.getElementById('kunjungan').innerText=data.reduce((a,b)=>a+b.kunjungan,0);
+document.getElementById('kosong').style.display=f.length?'none':'block';
+f.forEach(d=>{list.innerHTML+=`<tr><td><b>${d.nama}</b><br><small>${d.hp}<br>${d.ket||''}</small></td><td><b>${d.kamar||'-'}</b></td><td>${d.paket}</td><td>${d.mulai||'-'}<br>s/d ${d.habis||'-'}</td><td>${d.bayar}</td><td style="text-align:center"><b>${d.kunjungan}x</b></td><td>${d.terakhir}</td><td><span class="badge ${d.status=='AKTIF'?'aktif':'habis'}">${d.status}</span></td><td class="no-print"><button class="btn-in" onclick="checkin(${d.idx})">✅ Check-In</button><br><br><button onclick="toggle(${d.idx})" style="background:#e0e7ff;padding:6px 10px;font-size:12px">Ubah Status</button> <button class="btn-del" onclick="hapus(${d.idx})">Hapus</button></td></tr>`;});
+}
+function exportCSV(){let csv='Hotel Tebet Utara Suites - Tamu Langganan\nNama,HP,Kamar Favorit,Paket,Mulai,Habis,Bayar,Keterangan,Kunjungan,Terakhir Check-In,Status\n'+data.map(d=>`"${d.nama}","${d.hp}","${d.kamar}","${d.paket}","${d.mulai}","${d.habis}","${d.bayar}","${d.ket}","${d.kunjungan}","${d.terakhir}","${d.status}"`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='tamu-langganan-tebet-utara.csv';a.click();}
+tampil();
+</script></body></html>
